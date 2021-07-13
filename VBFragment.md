@@ -1,5 +1,5 @@
 ```
-class ***: VBFragment<***Binding, MeViewModel>() {
+class ***: VBFragment<***Binding, VBBlankViewModel>() {
 
     /**
      * 重写此方法
