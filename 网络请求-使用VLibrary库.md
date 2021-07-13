@@ -52,7 +52,7 @@ class ***: VBViewModel() {
     fun getData() {
         
         //此处返回得数据是泛型,即你传入得是什么类型,得到得就是什么类型
-        request(
+        vbRequest(
             {
                 apiBase.get("banners")
             },
