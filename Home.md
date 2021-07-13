@@ -105,3 +105,5 @@ class *** : VBDialogFragment<***Binding, VBBlankViewModel>() {
  
 }
 ```
+
+#### 具体的使用方法请查看demo
