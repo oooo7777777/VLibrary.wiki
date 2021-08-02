@@ -1,7 +1,8 @@
+```
 #ViewDataBinding
 -keep public class * extends androidx.databinding.ViewDataBinding { *; }
 
-# Lifecycle
+#Lifecycle
 -keep public class * extends androidx.lifecycle.ViewModel { *; }
 
 
@@ -24,7 +25,7 @@
   *** rewind();
 }
 
-# Retrofit
+#Retrofit
 -keepattributes Signature, InnerClasses, EnclosingMethod
 -keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations
 -keepattributes AnnotationDefault
@@ -70,3 +71,4 @@
 -keepclassmembers  class **$** extends com.chad.library.adapter.base.viewholder.BaseViewHolder {
      <init>(...);
 }
+```
