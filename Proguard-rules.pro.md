@@ -1,3 +1,7 @@
+>此资源库自带混淆规则，并且会自动导入，正常情况下无需手动导入，仅限于3.3.2版本及以上版本。
+
+>3.3.2之前请自行添加以下混淆代码 
+
 ```
 #ViewDataBinding
 -keep public class * extends androidx.databinding.ViewDataBinding { *; }
