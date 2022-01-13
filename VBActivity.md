@@ -1,69 +1,97 @@
 ```
 class ***: VBActivity<***Binding, VBBlankViewModel>() {
     
-    /**
-     * 重写此方法
-     * 设置显示Toolbar
-     * @param title 标题(默认是空字符串 空字符则表示不显示Toolbar)
-     * @param title 标题颜色
-     */
-    override fun toolBarTitle(title: String, titleColor: Int) {
-        super.toolBarTitle(title, titleColor)
-    }
-
-    /**
-     * 重写此方法
-     * 设置Toolbar左边按钮事件
-     * @param resId 按钮图片资源(默认箭头)
-     * @param listener 按钮事件(默认onBackPressed)
-     */
-    override fun toolBarLift(resId: Int, listener: View.OnClickListener) {
-        super.toolBarLift(resId, listener)
-    }
-
-    /**
-     * 重写此方法
-     * 设置Toolbar右边按钮图片事件
-     * @param resId 按钮资源
-     * @param listener 按钮事件
-     */
-    override fun toolBarRight(resId: Int, listener: View.OnClickListener?) {
-        super.toolBarRight(resId, listener)
-    }
-
-    /**
-     * 重写此方法
-     * 设置Toolbar右边按钮文字事件
-     * @param text 按钮资源
-     * @param listener 按钮事件
-     */
-    override fun toolBarRight(text: String, textColor: Int, listener: View.OnClickListener?) {
-        super.toolBarRight(text, textColor, listener)
-    }
-
-    /**
-     * 重写此方法
+       /**
      * 设置状态栏颜色
-     * @param color 颜色资源
+     * @param color 颜色
      */
-    override fun statusBarColor(color: Int) {
-        super.statusBarColor(color)
+    protected open fun statusBarColor(
+        color: Int = VBApplication.getStatusBarColor()
+    ) {
+
     }
 
     /**
-     * 重写此方法
-     * 设置是否隐藏状态栏(布局需要顶入状态栏的时候使用)
+     * 显示Toolbar
+     * @param title 文字 [title]不为空才会显示TitleBar
+     * @param titleColor 文字颜色
+     * @param isShowBottomLine 是否显示Toolbar下面的分割线
+     * @param listener 点击事件
      */
-    override fun useStatusBar(): Boolean {
-        return super.useStatusBar()
+    protected open fun toolBarTitle(
+        title: String = "",
+        titleColor: Int = Color.BLACK,
+        isShowBottomLine: Boolean = true,
+        listener: View.OnClickListener? = null
+    ) {
+       
     }
 
+
     /**
-     * 重写此方法
+     * 设置Toolbar左边 (图片,文字只能显示一个,图片优先)
+     * @param resId 图片资源
+     * @param text 文字
+     * @param textColor 文字颜色
+     * @param listener 点击事件
+     */
+    protected open fun toolBarLift(
+        resId: Int = R.mipmap.vb_ic_back_black,
+        text: String = "",
+        textColor: Int = Color.BLACK,
+        listener: View.OnClickListener = View.OnClickListener { mContext.onBackPressed() }
+    ) {
+
+      
+
+    }
+
+
+    /**
+     * 设置Toolbar右边 (图片,文字只能显示一个,图片优先)
+     * @param resId 图片资源
+     * @param text 文字
+     * @param textColor 文字颜色
+     * @param listener 点击事件
+     */
+    protected open fun toolBarRight(
+        resId: Int = 0,
+        text: String = "",
+        textColor: Int = Color.BLACK,
+        listener: View.OnClickListener? = null
+    ) {
+        
+    }
+
+
+    /**
+     * 显示Toolbar
+     */
+    protected open fun showTitleBar(show: Boolean = useTitleBar()) {
+      
+    }
+
+
+    /**
+     * 设置是屏幕方向
+     */
+    protected open fun useOrientation(): Int = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+
+
+    /**
      * 设置是否显示Toolbar
      */
-    override fun useTitleBar(): Int {
-        return super.useTitleBar()
-    }
+    protected open fun useTitleBar(): Boolean = true
+
+    /**
+     * 是否显示状态栏
+     */
+    protected open fun useStatusBar(): Boolean = true
+
+    /**
+     * RecyclerView加载失败时是否显示失败界面(需要配合SmartRefreshLayout下面包含RecyclerView才会起作用)
+     */
+    protected open fun useRecyclerViewErrorShow(): Boolean = true
+
 }
 ```
