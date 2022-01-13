@@ -1,15 +1,4 @@
-#### 使用LiveData 代替EventBus
-```
-//发送数据
-LiveDataBus.with<String>(ConstData.CONTENT).postData("模拟eventBus")
-
-//监听数据
-LiveDataBus.with<String>(ConstData.CONTENT).observe(this, Observer {
-            
-        })
-```
-
-#### 全部数据监听
+#### 全局数据监听
 ```
 //发送数据
  getApplicationViewModel(
