@@ -1,14 +1,7 @@
 ```
-class ***: VBDialogFragment<***Binding, VBBlankViewModel>() {
+class ***(mContext:Context): VBDialogFragment<***Binding>(mContext) {
 
-    /**
-     * 重写此方法
-     * 设置返回键不退出dialog
-     */
-    override fun useCancellation(): Boolean {
-        return super.useCancellation()
-    }
-
+ 
     /**
      * 重写此方法
      * 设置dialog弹出时界面是否变暗
