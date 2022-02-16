@@ -97,10 +97,10 @@ class MainViewModel : VBViewModel() {
 ```
 
 
-- **使用Dialog(基类为DialogFragment)**
+- **使用Dialog(基类为Dialog)**
 
 ```
-class *** : VBDialogFragment<***Binding, VBBlankViewModel>() {
+class ***(mContext: Context) : VBDialog<***Binding>(mContext) {
 
  
 }
