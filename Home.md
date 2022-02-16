@@ -47,17 +47,28 @@ android {
 
 ```
 open class *** : VBApplication() {
-  //设置全局配置
-    val netOptions = VBNetOptions.Builder()
-        .setBaseUrl("https://www.wanandroid.com/")
-         .build()
+    /**
+     * 开启日志打印(日志TAG为 PRETTY_LOGGER)
+     */
+    override fun isDebug(): Boolean {
+        return true
+    }
 
-    val options = VBConfigOptions.Builder()
-        .setNetOptions(netOptions)
-        .setStatusBarColor(Color.parseColor("#ffffff"))
-        .build()
+    override fun initData() {
+        //设置全局通用配置 更多方法请查看源代码
+        val netOptions = VBNetOptions.Builder()
+            .setBaseUrl("https://www.wanandroid.com/")
+            .build()
 
-     VBConfig.init(options)
+        val options = VBConfigOptions.Builder()
+            .setNetOptions(netOptions)
+            .setStatusBarColor(Color.parseColor("#ffffff"))
+            .build()
+
+        VBConfig.init(options)
+
+    }
+
 }
 ```
 
