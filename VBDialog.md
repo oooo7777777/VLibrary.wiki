@@ -1,5 +1,5 @@
 ```
-class ***(mContext:Context): VBDialogFragment<***Binding>(mContext) {
+class ***(mContext:Context): VBDialog<***Binding>(mContext) {
 
  
     /**
