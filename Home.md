@@ -7,6 +7,7 @@
 
 #### 搭配代码模板插件[VLibraryPlugin](https://github.com/oooo7777777/VLibraryPlugin)使用开发效率翻倍 :exclamation:  :exclamation: 
 
+#### 如遇不会使用该库可以参考[TTProject](https://github.com/oooo7777777/TTProject):exclamation:  :exclamation: 
 
 #### 使用集成
 
