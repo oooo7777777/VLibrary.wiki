@@ -6,7 +6,7 @@ class ***: VBActivity<***Binding, VBBlankViewModel>() {
      * @param color 颜色
      */
     protected open fun statusBarColor(
-        color: Int = VBApplication.getStatusBarColor()
+        color: Int = VBConfig.options.statusBarColor
     ) {
 
     }
@@ -29,69 +29,16 @@ class ***: VBActivity<***Binding, VBBlankViewModel>() {
 
 
     /**
-     * 设置Toolbar左边 (图片,文字只能显示一个,图片优先)
-     * @param resId 图片资源
-     * @param text 文字
-     * @param textColor 文字颜色
-     * @param listener 点击事件
+     * 是否沉浸式状态栏
      */
-    protected open fun toolBarLift(
-        resId: Int = R.mipmap.vb_ic_back_black,
-        text: String = "",
-        textColor: Int = Color.BLACK,
-        listener: View.OnClickListener = View.OnClickListener { mContext.onBackPressed() }
-    ) {
-
-      
-
-    }
+    protected open fun useTranslucent(): Boolean = false
 
 
     /**
-     * 设置Toolbar右边 (图片,文字只能显示一个,图片优先)
-     * @param resId 图片资源
-     * @param text 文字
-     * @param textColor 文字颜色
-     * @param listener 点击事件
+     * ViewModel是否绑定Application生命周期
      */
-    protected open fun toolBarRight(
-        resId: Int = 0,
-        text: String = "",
-        textColor: Int = Color.BLACK,
-        listener: View.OnClickListener? = null
-    ) {
-        
-    }
+    protected open fun useViewModelApplication(): Boolean = false
 
-
-    /**
-     * 显示Toolbar
-     */
-    protected open fun showTitleBar(show: Boolean = useTitleBar()) {
-      
-    }
-
-
-    /**
-     * 设置是屏幕方向
-     */
-    protected open fun useOrientation(): Int = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-
-
-    /**
-     * 设置是否显示Toolbar
-     */
-    protected open fun useTitleBar(): Boolean = true
-
-    /**
-     * 是否显示状态栏
-     */
-    protected open fun useStatusBar(): Boolean = true
-
-    /**
-     * RecyclerView加载失败时是否显示失败界面(需要配合SmartRefreshLayout下面包含RecyclerView才会起作用)
-     */
-    protected open fun useRecyclerViewErrorShow(): Boolean = true
 
 }
 ```
