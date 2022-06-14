@@ -73,11 +73,6 @@ open class *** : VBApplication() {
 }
 ```
 
-- **5. 设置AndroidManifest.xml主题**
-
-```
- android:theme="@style/vb_app_theme"
-```
 
 #### 继承基类
 
