@@ -3,10 +3,8 @@
 - 使用kotlin语言，添加大量拓展函数，简化代码
 - 加入Retrofit网络请求,协程，帮你简化各种操作，让你快速请求网络
 - 封装Base类，添加常用工具类
-
-#### 搭配代码模板插件[VLibraryPlugin](https://github.com/oooo7777777/VLibraryPlugin)使用开发效率翻倍 
-
-#### 如遇不会可参考该项目[TTProject](https://github.com/oooo7777777/TTProject)
+- 搭配代码模板插件[VLibraryPlugin](https://github.com/oooo7777777/VLibraryPlugin)使用开发效率翻倍 
+- 如遇不会可参考该项目[TTProject](https://github.com/oooo7777777/TTProject)
 
 #### 使用集成
 - **1. 在root build.gradle中加入Jitpack仓库**
