@@ -1,8 +1,6 @@
 ```
 class ***(mContext:Context): VBDialog<***Binding>(mContext) {
-
- 
-   /**
+    /**
      * 设置dialog弹出方向 [VBDialogOrientation]
      */
     open fun useDirection(): VBDialogOrientation = VBDialogOrientation.CENTRE
@@ -12,6 +10,13 @@ class ***(mContext:Context): VBDialog<***Binding>(mContext) {
      */
     open fun useDim(): Boolean {
         return true
+    }
+
+    /**
+     * 变暗系数 系数0.0-1.0 系数越高暗度越高
+     */
+    open fun useDimAmount(): Float {
+        return VBConfig.options.dialogDimAmount
     }
 
     /**
@@ -29,19 +34,10 @@ class ***(mContext:Context): VBDialog<***Binding>(mContext) {
     }
 
     /**
-     * 设置宽
+     * dialog是否全屏(单独使用此方法不会生效,需先把activity的状态栏给隐藏)
      */
-    open fun useWidth(): Int {
-        return ViewGroup.LayoutParams.MATCH_PARENT
+    open fun useFullScreen(): Boolean {
+        return false
     }
-
-    /**
-     * 设置高
-     */
-    open fun useHeight(): Int {
-        return ViewGroup.LayoutParams.WRAP_CONTENT
-    }
-
-
 }
 ```
