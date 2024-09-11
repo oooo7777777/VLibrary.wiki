@@ -118,5 +118,3 @@ class ***(mContext: Context) : VBDialog<***Binding>(mContext) {
  
 }
 ```
-
-#### 具体的使用方法请查看demo
