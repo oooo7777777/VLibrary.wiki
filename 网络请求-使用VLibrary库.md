@@ -3,63 +3,39 @@
 ```
 class DemoApplication : VBApplication() {
 
-    /**
-     * 使用VLibrary库自带的网络请求时候请重写此方法
-     * 传入baseUrl
-     */
-    override fun baseUrl(): String {
-        return "https://gank.io/api/v2/"
-    }
 
-    /**
-     * 一般不用动~~~~~
-     * 如需要对VLibrary库自带的网络请求Retrofit.Builder做任意操作，比如添加json解析器，请重写此方法
-     *
-     */
-    override fun retrofitBuilder(): Retrofit.Builder {
-        return Retrofit.Builder().apply {
-            addConverterFactory(VBFastJsonConverterFactory.create())
-            addCallAdapterFactory(CoroutineCallAdapterFactory())
-        }
-    }
-
-    /**
-     * 如需要对VLibrary库自带的网络请求OkHttpClient做任意操作，在这里可以添加拦截器，请求头
-     */
-    override fun okHttpClient(): OkHttpClient {
-
-        return OkHttpClient.Builder()
-            .connectTimeout(10, TimeUnit.SECONDS)   //超时时间 连接、读、写
-            .readTimeout(5, TimeUnit.SECONDS)
-            .writeTimeout(5, TimeUnit.SECONDS)
-            .addInterceptor(NetworkHeadInterceptor())  //添加公共heads 注意要设置在日志拦截器之前，不然Log中会不显示head信息
-            .addInterceptor(VBLogInterceptor())// 日志拦截器（这里请使用BaseLogInterceptor，不然网络请求日志不会打印出来）
+override fun initData() {
+        //网络请求配置
+        val netOptions = VBNetOptions.Builder()
+            .setBaseUrl("https://www.wanandroid.com/")//base url
+            .setInterceptor(NetworkHeadInterceptor())//如果有需要可添加请求头
+            .setExceptionHandling(NetworkExceptionHandling())// 网络返回的异常处理,根据自己的业务自行做调整
             .build()
+        VBNetworkConfig.init(netOptions)
     }
-
- 
-
 }
 ```
 
-- **2. 继承VBViewModel**
-
+- **2. 开启请求，**
+####注意事项
+- 请求只能在 ViewModel, AppCompatActivity, Fragment 中使用
+- 请求可以传入loadingDialog与loadingDialogMsg参数，但这两参数只有在继承的VBViewModel才会起效
+- 请求返回值支持泛型。
+- 请求可支持根据后台的code判断是否成功与否。但是需要先写基类继承VBResponse并且重写isSuccess方法。
+- 具体使用方式请查看demo
 ```
-class ***: VBViewModel() {
-
-    var bean = MutableLiveData<Bean>()
-
-    fun getData() {
-        
-        //此处返回得数据是泛型,即你传入得是什么类型,得到得就是什么类型
-        vbRequest(
+vbRequest<String>(
             {
-                apiBase.get("banners")
+                vbNetApi.get("banner/json")
             },
-            bean
+            success = {
+                data1.postValue(it)
+            },
+            error = {
+                data1.postValue("getData1请求失败:")
+            },
+            loadingDialog = true,
+            loadingDialogMsg = "正在加载",
+            showErrorToast = true
         )
-
-    }
-
-}
 ```
