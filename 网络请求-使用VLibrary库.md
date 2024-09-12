@@ -18,7 +18,7 @@ override fun initData() {
 
 - **2. 开启请求，**
 - 请求只能在 ViewModel, AppCompatActivity, Fragment 中使用
-- 请求可以传入loadingDialog与loadingDialogMsg参数，但这两参数只有在继承的VBViewModel才会起效
+- 请求可以传入loadingDialog与loadingDialogMsg参数，但这两参数只有在继承的VBViewModel才会起效,如在其他地方也想使用dialog请通过state(请求步骤(0开始请求 1请求结束))返回自行处理
 - 请求返回值支持泛型。
 - 请求可支持根据后台的code判断是否成功与否。但是需要先写基类继承VBResponse并且重写isSuccess方法。
 - 具体使用方式请查看demo
