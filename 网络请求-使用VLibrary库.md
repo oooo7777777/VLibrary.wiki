@@ -17,7 +17,6 @@ override fun initData() {
 ```
 
 - **2. 开启请求，**
-####注意事项
 - 请求只能在 ViewModel, AppCompatActivity, Fragment 中使用
 - 请求可以传入loadingDialog与loadingDialogMsg参数，但这两参数只有在继承的VBViewModel才会起效
 - 请求返回值支持泛型。
